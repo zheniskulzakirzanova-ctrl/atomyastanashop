@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atomy Kazakhstan — Магазин</title>
+  <meta name="description" content="Каталог продукции Atomy в Астане">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="header">
+	<div class="header-top">
+	  <a class="brand" href="#" aria-label="На главную">
+		<img class="brand-logo" src="atomy-logo.ico" alt="ATOMY">
+	  </a>
+
+	  <form class="search" id="searchForm">
+		<input id="searchInput" type="search" placeholder="Поиск товаров" aria-label="Поиск товаров">
+		<button type="submit" aria-label="Найти">
+		  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
+		</button>
+	  </form>
+
+	  <a class="whatsapp-header" href="https://wa.me/77089016105" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">WhatsApp</a>
+	</div>
+
+	<nav class="category-nav" aria-label="Категории">
+	  <a class="active" href="#catalog" data-category="all">Все товары</a>
+	  <a href="#catalog" data-category="beauty">Красота</a>
+	  <a href="#catalog" data-category="health">Здоровье</a>
+	  <a href="#catalog" data-category="care">Уход</a>
+	  <a href="#catalog" data-category="home">Для дома</a>
+	  <a href="#catalog" data-category="food">Еда</a>
+	</nav>
+  </header>
+
+  <main>
+	<section class="catalog-wrap" id="catalog">
+	  <div class="catalog-heading">
+		<div>
+		  <p class="eyebrow">Atomy Kazakhstan</p>
+		  <h1>Каталог товаров</h1>
+		</div>
+		<button class="filter-button" type="button" id="filterButton">
+		  <svg viewBox="0 0 24 24"><path d="M4 7h16M7 12h10M10 17h4"></path></svg>
+		  Фильтр
+		</button>
+	  </div>
+
+	  <div class="product-grid" id="productGrid">
+		<article class="product-card" data-category="health" data-name="Атоми ХемоХИМ">
+		  <a class="product-image" href="#"><img src="https://image.atomy.kz/610_610/RU/goods/R00001/org/612/250523000041612.jpg" alt="Атоми ХемоХИМ"></a>
+		  <div class="product-info"><p class="product-category">Здоровье</p><h2>Атоми ХемоХИМ</h2><p class="product-subtitle">20 мл × 60 пакетиков</p><div class="product-bottom"><strong>36 760 ₸</strong><button class="add-cart" type="button" aria-label="Добавить ХемоХИМ в корзину">+</button></div></div>
+		</article>
+
+		<article class="product-card" data-category="beauty" data-name="Адельлика набор для макияжа">
+		  <a class="product-image" href="#"><img src="https://image.atomy.kz/610_610/KZ/goods/F00520/org/257/251111000048257.jpg" alt="Адельлика набор для макияжа"></a>
+		  <div class="product-info"><p class="product-category">Красота</p><h2>Адельлика набор для макияжа</h2><p class="product-subtitle">Набор профессиональной косметики</p><div class="product-bottom"><strong>25 600 ₸</strong><button class="add-cart" type="button" aria-label="Добавить набор в корзину">+</button></div></div>
+		</article>
+
+		<article class="product-card" data-category="care" data-name="Атоми зубная паста набор">
+		  <a class="product-image" href="#"><img src="https://image.atomy.kz/610_610/KZ/goods/F00523/org/371/260113000048371.jpg" alt="Атоми зубная паста набор"></a>
+		  <div class="product-info"><p class="product-category">Уход</p><h2>Атоми зубная паста</h2><p class="product-subtitle">Набор из 4 тюбиков</p><div class="product-bottom"><strong>6 890 ₸</strong><button class="add-cart" type="button" aria-label="Добавить пасту в корзину">+</button></div></div>
+		</article>
+
+		<article class="product-card" data-category="food" data-name="Атоми кофе арабика">
+		  <a class="product-image" href="#"><img src="https://image.atomy.kz/610_610/RU/goods/R00973/org/646/250523000041646.jpg" alt="Атоми кофе арабика"></a>
+		  <div class="product-info"><p class="product-category">Еда</p><h2>Атоми Кофе Арабика</h2><p class="product-subtitle">Растворимый кофе, 50 пакетиков</p><div class="product-bottom"><strong>12 200 ₸</strong><button class="add-cart" type="button" aria-label="Добавить кофе в корзину">+</button></div></div>
+		</article>
+
+		<article class="product-card" data-category="care" data-name="Атоми Оралкеар набор">
+		  <a class="product-image" href="#"><img src="https://image.atomy.kz/610_610/KZ/goods/F00520/org/257/251111000048257.jpg" alt="Атоми Оралкеар набор"></a>
+		  <div class="product-info"><p class="product-category">Уход</p><h2>Атоми Оралкеар набор</h2><p class="product-subtitle">Комплекс для ухода за полостью рта</p><div class="product-bottom"><strong>8 400 ₸</strong><button class="add-cart" type="button" aria-label="Добавить набор Оралкеар в корзину">+</button></div></div>
+		</article>
+
+		<article class="product-card" data-category="beauty" data-name="Атоми Ивнинг Кеар набор">
+		  <a class="product-image" href="#"><img src="https://image.atomy.kz/610_610/KZ/goods/F00351/org/864/251030000047864.jpg" alt="Атоми Ивнинг Кеар набор"></a>
+		  <div class="product-info"><p class="product-category">Красота</p><h2>Атоми Ивнинг Кеар набор</h2><p class="product-subtitle">Ночной уход для кожи</p><div class="product-bottom"><strong>19 900 ₸</strong><button class="add-cart" type="button" aria-label="Добавить набор ухода в корзину">+</button></div></div>
+		</article>
+
+		<article class="product-card" data-category="health" data-name="Атоми витамин С">
+		  <a class="product-image" href="#"><img src="https://image.atomy.kz/260_260/RU/goods/R00002/org/605/250523000041605.jpg" alt="Атоми витамин С"></a>
+		  <div class="product-info"><p class="product-category">Здоровье</p><h2>Атоми Витамин С</h2><p class="product-subtitle">Витаминный комплекс</p><div class="product-bottom"><strong>7 450 ₸</strong><button class="add-cart" type="button" aria-label="Добавить витамин С в корзину">+</button></div></div>
+		</article>
+
+		<article class="product-card" data-category="home" data-name="Атоми средство для дома">
+		  <a class="product-image" href="#"><img src="https://image.atomy.kz/610_610/KZ/goods/F00523/org/371/260113000048371.jpg" alt="Атоми средство для дома"></a>
+		  <div class="product-info"><p class="product-category">Для дома</p><h2>Набор средств для дома</h2><p class="product-subtitle">Безопасная чистота в каждой капле</p><div class="product-bottom"><strong>14 800 ₸</strong><button class="add-cart" type="button" aria-label="Добавить средство в корзину">+</button></div></div>
+		</article>
+	  </div>
+	  <p class="empty-message" id="emptyMessage">Товары не найдены</p>
+	</section>
+  </main>
+
+  <footer>
+	<div class="footer-grid">
+	  <div>
+		<a class="brand footer-brand" href="#"><img class="brand-logo" src="atomy-logo.ico" alt="ATOMY"></a>
+		<p>Официальная точка продажи продукции Atomy в Астане.</p>
+	  </div>
+	  <div><h3>Контакты</h3><p><strong>Женискуль Сабировна</strong></p><p>г. Астана, пр.Абылай Хана 27/3</p><p>ТД Азия Сити, 3 этаж, 22 бутик</p><a class="map-link" href="https://go.2gis.com/i3k44" target="_blank" rel="noopener">Открыть в 2ГИС</a></div>
+	  <div><h3>Связаться</h3><a class="footer-phone" href="https://wa.me/77089016105" target="_blank" rel="noopener">WhatsApp: +7 708 901 6105</a></div>
+	</div>
+	<div class="footer-bottom">© 2026 Atomy Kazakhstan</div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/77089016105" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+	<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.1 3A12.9 12.9 0 0 0 5.2 22.4L3 29l6.8-2.1A13 13 0 1 0 16.1 3Zm7.6 18.4c-.3.9-1.8 1.7-2.5 1.8-.7.1-1.5.2-4.7-1-4-1.5-6.6-5.8-6.8-6.1-.2-.3-1.6-2.1-1.6-4s1-2.8 1.4-3.2c.3-.3.8-.5 1.2-.5h.8c.3 0 .6 0 .8.7l1.1 2.6c.1.3.1.6-.1.9l-.5.7c-.2.3-.5.5-.2 1 .3.5 1.3 2.1 2.8 3.4 2 1.7 3.6 2.2 4.1 2.4.5.2.8.2 1.1-.1l1.3-1.5c.3-.4.6-.3 1-.2l2.5 1.2c.4.2.7.3.8.5.1.3.1.9-.1 1.8Z"></path></svg>
+  </a>
+
+  <script src="catalog.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
