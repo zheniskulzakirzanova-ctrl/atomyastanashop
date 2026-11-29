@@ -102,6 +102,35 @@ if (!product) {
   const message = encodeURIComponent(`Здравствуйте! Интересует товар:\n${product.name}\nАртикул: ${product.code}\nЦена: ${price}`);
 
   document.title = `${product.name} | Atomy Kazakhstan`;
+	const canonicalUrl = `https://atomyastana.kz/product.html?code=${encodeURIComponent(product.code)}`;
+  document.querySelector('link[rel="canonical"]').href = canonicalUrl;
+  document.querySelector('meta[name="description"]').content = `${product.name}: описание, цены и заказ в Астане через WhatsApp. ${description.introduction}`;
+  document.querySelector('meta[property="og:title"]').content = `${product.name} | Atomy Astana`;
+  document.querySelector('meta[property="og:description"]').content = description.introduction;
+  document.querySelector('meta[property="og:url"]').content = canonicalUrl;
+  document.querySelector('meta[property="og:image"]').content = image;
+
+  const productStructuredData = {
+	'@context': 'https://schema.org',
+	'@type': 'Product',
+	name: product.name,
+	image,
+	description: `${description.introduction} ${description.features}`,
+	sku: product.code,
+	category: categoryNames[category],
+	offers: {
+	  '@type': 'Offer',
+	  url: canonicalUrl,
+	  priceCurrency: 'KZT',
+	  price: memberPrice.replace(/\s/g, '').replace(',', '.'),
+	  seller: { '@type': 'Store', name: 'Atomy Astana' }
+	}
+  };
+  const structuredDataScript = document.createElement('script');
+  structuredDataScript.type = 'application/ld+json';
+  structuredDataScript.textContent = JSON.stringify(productStructuredData);
+  document.head.appendChild(structuredDataScript);
+
   page.innerHTML = `
 	<div class="breadcrumbs"><a href="index.html">Главная</a><span> / </span><span>${categoryNames[category]}</span></div>
 	<div class="product-detail">
