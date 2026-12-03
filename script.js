@@ -1,8 +1,9 @@
-const categoryLinks = [...document.querySelectorAll('.category-nav a')];
+const categoryLinks = [...document.querySelectorAll('[data-category]')];
 const searchInput = document.getElementById('searchInput');
 const searchForm = document.getElementById('searchForm');
 const emptyMessage = document.getElementById('emptyMessage');
 const productGrid = document.getElementById('productGrid');
+const sortSelect = document.getElementById('sortProducts');
 let activeCategory = 'all';
 
 function classifyProduct(name) {
@@ -50,23 +51,44 @@ function cardTemplate(product) {
 
 function renderProducts() {
   const query = searchInput.value.trim().toLowerCase();
+  const bestsellerCodes = window.SITE_CONFIG.bestsellerCodes;
   const filtered = window.CATALOG.filter(product => {
 	const category = classifyProduct(product.name);
-	return (activeCategory === 'all' || category === activeCategory) && (!query || product.name.toLowerCase().includes(query));
+	const categoryMatches = activeCategory === 'all'
+	  || category === activeCategory
+	  || (activeCategory === 'chemohim' && /хемо\s*хим|хемоХИМ/i.test(product.name))
+	  || (activeCategory === 'bestsellers' && bestsellerCodes.includes(product.code));
+	return categoryMatches && (!query || `${product.name} ${product.code}`.toLowerCase().includes(query));
   });
 
+  const sortBy = sortSelect.value;
+  if (sortBy === 'name') {
+	filtered.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+  } else if (sortBy === 'price-asc' || sortBy === 'price-desc') {
+	const priceValue = product => Number((product.member || product.price || '').replace(/[^\d,]/g, '').replace(',', '.')) || 0;
+	filtered.sort((a, b) => sortBy === 'price-asc' ? priceValue(a) - priceValue(b) : priceValue(b) - priceValue(a));
+  }
+
   productGrid.innerHTML = filtered.map(cardTemplate).join('');
+  emptyMessage.textContent = activeCategory === 'bestsellers' && bestsellerCodes.length === 0
+	? 'Список бестселлеров появится после подтверждения популярных товаров.'
+	: 'Товары не найдены';
   emptyMessage.style.display = filtered.length ? 'none' : 'block';
+  if (window.RecentlyViewed) window.RecentlyViewed.render('recently-viewed');
 }
 
 productGrid.innerHTML = '';
 categoryLinks.forEach(link => {
   link.addEventListener('click', event => {
 	event.preventDefault();
-	categoryLinks.forEach(item => item.classList.remove('active'));
-	link.classList.add('active');
 	activeCategory = link.dataset.category;
+	categoryLinks.forEach(item => {
+	  const isActive = item.dataset.category === activeCategory;
+	  item.classList.toggle('active', isActive);
+	  item.setAttribute('aria-pressed', String(isActive));
+	});
 	renderProducts();
+	document.getElementById('catalog').scrollIntoView({ behavior:'smooth', block:'start' });
   });
 });
 
@@ -77,4 +99,56 @@ searchForm.addEventListener('submit', event => {
 });
 
 searchInput.addEventListener('input', renderProducts);
+sortSelect.addEventListener('change', renderProducts);
+
+function configureContactLinks() {
+  const config = window.SITE_CONFIG;
+  const message = encodeURIComponent(config.whatsappMessage);
+  document.querySelectorAll('[data-whatsapp]').forEach(link => {
+	link.href = `https://wa.me/${config.whatsappNumber}?text=${message}`;
+  });
+  document.querySelectorAll('[data-map]').forEach(link => {
+	link.href = config.mapUrl;
+  });
+  document.querySelectorAll('[data-site-address]').forEach(address => {
+	address.textContent = `г. Астана, ${config.address}`;
+  });
+  document.querySelectorAll('[data-site-phone]').forEach(phone => {
+	phone.textContent = `WhatsApp: ${config.whatsappDisplay}`;
+  });
+  document.querySelectorAll('[data-social-url]').forEach(link => {
+	const url = config[link.dataset.socialUrl];
+	link.hidden = !url;
+	if (url) link.href = url;
+  });
+  document.querySelectorAll('.youtube-link-placeholder').forEach(placeholder => {
+	placeholder.hidden = Boolean(config.youtubeUrl);
+  });
+}
+
+function setupHeroSlider() {
+  const slides = [...document.querySelectorAll('.hero-slide')];
+  const dots = [...document.querySelectorAll('.hero-dot')];
+  let activeSlide = 0;
+
+  function showSlide(index) {
+	activeSlide = (index + slides.length) % slides.length;
+	slides.forEach((slide, slideIndex) => {
+	  const isActive = slideIndex === activeSlide;
+	  slide.hidden = !isActive;
+	  slide.classList.toggle('is-active', isActive);
+	  dots[slideIndex].classList.toggle('is-active', isActive);
+	  if (isActive) dots[slideIndex].setAttribute('aria-current', 'true');
+	  else dots[slideIndex].removeAttribute('aria-current');
+	});
+  }
+
+  document.querySelectorAll('[data-slide-direction]').forEach(button => {
+	button.addEventListener('click', () => showSlide(activeSlide + Number(button.dataset.slideDirection)));
+  });
+  dots.forEach((button, index) => button.addEventListener('click', () => showSlide(index)));
+}
+
+configureContactLinks();
+setupHeroSlider();
 renderProducts();

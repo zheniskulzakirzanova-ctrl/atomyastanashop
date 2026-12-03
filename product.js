@@ -87,10 +87,33 @@ const code = params.get('code');
 const product = window.CATALOG.find(item => item.code === code);
 const page = document.getElementById('productPage');
 
+document.querySelectorAll('[data-whatsapp]').forEach(link => {
+  const message = encodeURIComponent(window.SITE_CONFIG.whatsappMessage);
+  link.href = `https://wa.me/${window.SITE_CONFIG.whatsappNumber}?text=${message}`;
+});
+document.querySelectorAll('[data-map]').forEach(link => {
+  link.href = window.SITE_CONFIG.mapUrl;
+});
+document.querySelectorAll('[data-site-address]').forEach(address => {
+  address.textContent = `г. Астана, ${window.SITE_CONFIG.address}`;
+});
+document.querySelectorAll('[data-site-phone]').forEach(phone => {
+  phone.textContent = `WhatsApp: ${window.SITE_CONFIG.whatsappDisplay}`;
+});
+document.querySelectorAll('[data-social-url]').forEach(link => {
+  const url = window.SITE_CONFIG[link.dataset.socialUrl];
+  link.hidden = !url;
+  if (url) link.href = url;
+});
+document.querySelectorAll('.youtube-link-placeholder').forEach(placeholder => {
+  placeholder.hidden = Boolean(window.SITE_CONFIG.youtubeUrl);
+});
+
 if (!product) {
   document.getElementById('productNotFound').style.display = 'block';
 } else {
   document.getElementById('productNotFound').style.display = 'none';
+  window.RecentlyViewed.record(product.code);
   const category = classifyProduct(product.name);
   const categoryNames = { health:'Здоровье', beauty:'Красота', care:'Уход', home:'Для дома', food:'Еда' };
   const memberPrice = (product.member || product.price || '').replace(/,00$/, '').replace(/\s+/g, ' ');
@@ -100,6 +123,7 @@ if (!product) {
   const image = product.img.startsWith('//') ? 'https:' + product.img : product.img;
   const description = getFullDescription(product, category);
   const message = encodeURIComponent(`Здравствуйте! Интересует товар:\n${product.name}\nАртикул: ${product.code}\nЦена: ${price}`);
+  const whatsappNumber = window.SITE_CONFIG.whatsappNumber;
 
   document.title = `${product.name} | Atomy Kazakhstan`;
 	const canonicalUrl = `https://atomyastana.kz/product.html?code=${encodeURIComponent(product.code)}`;
@@ -144,7 +168,7 @@ if (!product) {
 		  <div><span>Цена для участников</span><strong class="detail-member-price">${price}</strong></div>
 		  ${pv ? `<div><b>${pv} PV</b></div>` : ''}
 		</div>
-		<a class="detail-whatsapp" href="https://wa.me/77089016105?text=${message}" target="_blank" rel="noopener">Заказать в WhatsApp</a>
+		<a class="detail-whatsapp" href="https://wa.me/${whatsappNumber}?text=${message}" target="_blank" rel="noopener noreferrer">Заказать в WhatsApp</a>
 	  </div>
 	</div>
 	<article class="detail-description">
@@ -158,4 +182,5 @@ if (!product) {
 		<section><h3>Применение и хранение</h3><p>${description.usage}</p></section>
 	  </div>
 	</article>`;
+  window.RecentlyViewed.render('recently-viewed');
 }
