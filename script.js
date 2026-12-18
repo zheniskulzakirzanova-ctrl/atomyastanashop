@@ -4,7 +4,9 @@ const searchForm = document.getElementById('searchForm');
 const emptyMessage = document.getElementById('emptyMessage');
 const productGrid = document.getElementById('productGrid');
 const sortSelect = document.getElementById('sortProducts');
-let activeCategory = 'all';
+const validCategories = new Set(['all', 'health', 'beauty', 'care', 'home', 'food', 'chemohim', 'bestsellers']);
+const requestedCategory = new URLSearchParams(window.location.search).get('category');
+let activeCategory = validCategories.has(requestedCategory) ? requestedCategory : 'all';
 
 function classifyProduct(name) {
   const value = name.toLowerCase();
@@ -79,6 +81,11 @@ function renderProducts() {
 
 productGrid.innerHTML = '';
 categoryLinks.forEach(link => {
+  const isActive = link.dataset.category === activeCategory;
+  link.classList.toggle('active', isActive);
+  link.setAttribute('aria-pressed', String(isActive));
+});
+categoryLinks.forEach(link => {
   link.addEventListener('click', event => {
 	event.preventDefault();
 	activeCategory = link.dataset.category;
@@ -87,6 +94,7 @@ categoryLinks.forEach(link => {
 	  item.classList.toggle('active', isActive);
 	  item.setAttribute('aria-pressed', String(isActive));
 	});
+	history.replaceState(null, '', activeCategory === 'all' ? '#catalog' : `?category=${encodeURIComponent(activeCategory)}#catalog`);
 	renderProducts();
 	document.getElementById('catalog').scrollIntoView({ behavior:'smooth', block:'start' });
   });
