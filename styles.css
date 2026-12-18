@@ -316,3 +316,12 @@ footer { background:#152338; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior:auto !important; transition-duration:.01ms !important; }
 }
+
+.seo-catalog-fallback { max-width:1380px; margin:auto; padding:32px 28px 48px; }
+.seo-catalog-fallback h2 { color:#1e3558; }
+.seo-catalog-fallback nav { columns:3 260px; column-gap:24px; }
+.seo-catalog-fallback a { display:inline-block; width:100%; margin:0 0 8px; break-inside:avoid; color:#1750ac; font-size:13px; text-decoration:none; }
+@media (max-width:760px) {
+  .seo-catalog-fallback { padding:24px 16px 36px; }
+  .seo-catalog-fallback nav { columns:1; }
+}

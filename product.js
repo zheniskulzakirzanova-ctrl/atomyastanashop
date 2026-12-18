@@ -155,6 +155,35 @@ if (!product) {
   structuredDataScript.textContent = JSON.stringify(productStructuredData);
   document.head.appendChild(structuredDataScript);
 
+  const breadcrumbStructuredData = {
+	'@context': 'https://schema.org',
+	'@type': 'BreadcrumbList',
+	itemListElement: [
+	  {
+		'@type': 'ListItem',
+		position: 1,
+		name: 'Главная',
+		item: 'https://atomyastana.kz/'
+	  },
+	  {
+		'@type': 'ListItem',
+		position: 2,
+		name: categoryNames[category],
+		item: `https://atomyastana.kz/#catalog`
+	  },
+	  {
+		'@type': 'ListItem',
+		position: 3,
+		name: product.name,
+		item: canonicalUrl
+	  }
+	]
+  };
+  const breadcrumbScript = document.createElement('script');
+  breadcrumbScript.type = 'application/ld+json';
+  breadcrumbScript.textContent = JSON.stringify(breadcrumbStructuredData);
+  document.head.appendChild(breadcrumbScript);
+
   page.innerHTML = `
 	<div class="breadcrumbs"><a href="index.html">Главная</a><span> / </span><span>${categoryNames[category]}</span></div>
 	<div class="product-detail">
